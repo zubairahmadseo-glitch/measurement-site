@@ -151,6 +151,23 @@ for commercial intent the way the 2 oz term was checked.
 39 of smartinches' 83 keywords (26,550 volume) were **lost** between crawls. Those are the
 cheapest wins — the SERP slot is literally vacant.
 
+## How a page gets written
+
+Every content task goes through the `measurement-content` skill in
+`.claude/skills/measurement-content/`. It is the nine-step process — brief, cannibalisation
+check, three-tier keyword research, intent plus live SERP verification, eight-competitor
+research, structure built from intent and competitor structures, writing, cut pass, audit.
+Do not write a page without it.
+
+```
+.claude/skills/measurement-content/
+  SKILL.md                          the nine steps
+  references/keyword-research.md    short-tail / mid-tail / long-tail method
+  references/competitor-research.md the 8-competitor protocol
+  references/voice-and-tone.md      writing rules and banned patterns
+  references/audit-checklist.md     what must pass before delivery
+```
+
 ## What is in this repo
 
 ```
