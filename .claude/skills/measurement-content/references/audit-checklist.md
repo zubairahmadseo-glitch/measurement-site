@@ -51,7 +51,8 @@ grep -oin "PRIMARY KEYWORD" path/to/page.html | head
 
 - [ ] Quick Answer directly under H1 — **under 60 words AND under 320 characters**
 - [ ] Nothing appears before the Quick Answer
-- [ ] Key Takeaways present on pages over ~900 words, and do not overlap the Quick Answer
+- [ ] Quick Answer is the only summary block — no Key Takeaways, TL;DR or "what you'll learn"
+- [ ] The blocks present match the page type in the Step 6 matrix
 - [ ] 2–3 sections carry an `[AEO BLOCK]` opening paragraph, 40–60 words, self-contained
 - [ ] Every `[GEO CITE]` flag resolved with a named, linked, verified source
 - [ ] Conclusion present only if the page is actionable; absent otherwise

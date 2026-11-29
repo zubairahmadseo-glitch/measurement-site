@@ -5,7 +5,11 @@ description: "Use this skill for ANY content task on the measurement / unit-conv
 
 # Measurement site — article writing skill
 
-The complete process for every page on this site. Follow every step in order. No skipping.
+**Version 1.0 — locked 29 November 2026.**
+The process is settled. Follow every step in order; no skipping, no improvising a shortcut.
+Change it only when the owner asks, and say in the commit what changed and why.
+
+The complete process for every page on this site.
 
 Read these before writing:
 - `references/keyword-research.md` — short-tail, mid-tail and long-tail method
@@ -231,9 +235,7 @@ For each H2 record:
 - **`[INTERNAL LINK]`** spots with suggested anchor direction
 - **`[IMAGE]`** placeholders — see the image rules in `references/voice-and-tone.md`
 
-### Decide these three before writing
-- **Key Takeaways** — 5 bullets. Must not overlap the Quick Answer. Include on pages with
-  more than about 900 words; skip on short tool pages
+### Decide these two before writing
 - **Conclusion** — include only when the page is actionable (how-to, fit check, printable).
   Skip on pure reference pages where the Quick Answer and body already close the loop.
   Adding one there is padding
@@ -270,9 +272,9 @@ Quick Answer (AEO)
   Under 60 words AND under 320 characters — both limits at once.
   The number, both units, one useful qualifier. Self-contained and snippet-ready.
   Nothing appears before it. No intro, no scene-setting.
-
-Key Takeaways  [pages over ~900 words]
-  5 bullets. No overlap with the Quick Answer.
+  This is the page's ONLY summary block. No Key Takeaways, no TL;DR, no
+  "what you'll learn" list — they duplicate the Quick Answer and push the
+  real content further down.
 
 The tool  [where the page type has one]
   Ruler on length pages, countdown on time pages, converter on conversion pages.
@@ -306,16 +308,24 @@ Schema
   FAQPage + the page-type schema from the TOPIC BRIEFS sheet.
 ```
 
+### Which blocks apply to which page type
+
+Nine sections, five page types. Use this instead of deciding block by block each time.
+
+| Page type | Example | Tool embed | Spec + source badge | Safety note | Conclusion | Target words |
+|---|---|---|---|---|---|---|
+| **Tool** | `/convert/mm-to-inches/`, `/tools/countdown/` | The tool **is** the page | — | Only if a figure drives a decision | Yes — one next step | 600–900 |
+| **Length / weight reference** | `/length/6-inches/`, `/weight/2-ounces/` | Ruler or scale, above the fold | Where an object's size is quoted | Medical-context sizes only | No | 900–1,400 |
+| **Product spec** | `/specs/coke-can/` | — | **Required on every figure** | Only for load or capacity limits | No | 900–1,300 |
+| **Fit check** | `/fit/cup-holder/` | Clearance table | Pulled from the spec pages | **Yes** — airline, postal, load limits | Yes — the verdict | 900–1,300 |
+| **Hub** | `/length/`, `/specs/` | Small inline tool | — | — | No | 500–800 |
+| **Guide** | `/guides/how-to-read-a-tape-measure/` | Where it helps the steps | Where a standard is quoted | Where a reader could act | Yes | 800–1,400 |
+
+Hub pages are mostly links. A hub targets its category term and never a single measurement
+value — see the anti-cannibalisation rules in `CLAUDE.md`.
+
 ### Word count
 Quality over length. This site wins by being shorter than competitors, not longer.
-
-| Page type | Target |
-|---|---|
-| Tool page | 600–900 — the tool is the content |
-| Length / weight reference | 900–1,400 |
-| Product spec | 900–1,300 |
-| Hub page | 500–800, mostly links |
-| Guide (how-to) | 800–1,400 |
 
 ### Non-negotiable
 - Every dimension carries a source and a verification date, or it does not ship
