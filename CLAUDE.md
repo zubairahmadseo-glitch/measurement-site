@@ -3,6 +3,22 @@
 A new measurement / unit-conversion reference site. Not yet built — no domain, no pages
 live. Everything here is the research and plan that the build follows.
 
+## Decisions the owner has confirmed (29 Nov 2026)
+
+These override anything in the research that contradicts them.
+
+- **Audience: United States.** Imperial-first, metric secondary. All Ahrefs volume we hold is
+  US, so this is also the only audience our data supports.
+- **Monetization: AdSense/display ads + selling guest posts.** Not affiliate. This changes
+  priority: raw pageview volume matters more than buying intent, so the time-countdown
+  cluster (23,900/mo) is a *strong* target despite its low dwell time, and the fit-check
+  cluster matters less than first assumed. Selling guest posts needs visible authority, so
+  the methodology page and a real editorial policy carry commercial weight.
+- **Domain: brand new, none registered yet.** Expect 6–12 months before meaningful ranking.
+  Build the tools and link magnets first — they are what earn the links a new domain lacks.
+- **Build resource: Claude writes the pages, content and tools. The owner has a developer
+  available** for anything that needs one. So interactive tools are in scope.
+
 This file is the handoff. Read it before doing anything else in this repo, then open
 `roadmap/Measurement-Site-Roadmap.xlsx`.
 
@@ -19,8 +35,8 @@ measurement veneer — 74% of their combined 1,540 pages are off-niche paid post
 roofing, casino, rehab, dental). None of the six has a single working tool. Their search
 visibility has collapsed 54–75% since mid-2026. The plan is therefore **tool-first and
 source-first**: build real calculators and a sourced specification database, answer first and
-explain second, and default to metric with an imperial toggle. That combination is what no
-competitor can copy quickly.
+explain second, and lead with US imperial units with a metric toggle. That combination is
+what no competitor can copy quickly.
 
 ## Competitors
 
@@ -53,7 +69,8 @@ at highs while totals collapse — the long tail is being cleared out.
 4. **Zero sourcing.** No spec sheets, no standards bodies, no methodology. AI Overview appears
    on 45 of 83 SERPs (54%) and rewards citable sources.
 5. **Word bloat, buried answer.** 3,000–5,075 words for a two-number question.
-6. **US-only, imperial-first.** No metric-first presentation, no UK/EU/AU sizes.
+6. **No metric equivalents at all.** Even for a US audience, every figure should carry its
+   metric equivalent — competitors give neither, which also costs them AI-answer citations.
 7. **Generic stock imagery.** No object ever photographed beside a ruler or coin.
 8. **Nothing downloadable.** No printables, no embeddable widgets, nothing link-worthy.
 9. **No task-based intent.** Nobody answers "will it fit my cup holder / carry-on / letterbox".
@@ -68,7 +85,8 @@ at highs while totals collapse — the long tail is being cleared out.
    "last verified" date. Source hierarchy: manufacturer spec > standards body > retailer
    listing > our own caliper measurement with a photo.
 3. **Tool first, prose second** — widget and one-line answer above the fold, always.
-4. **Metric-first with imperial toggle**, plus UK/EU/AU sizes.
+4. **Imperial-first with a metric toggle** (US audience). Cover metric equivalents on every
+   figure, and UK/EU variants only where a US reader would otherwise be misled.
 5. **Real photos with a scale object** (coin or card in frame), shot in-house.
 6. **Printable 1:1 PDFs** with a print-calibration check square.
 7. **Will-it-fit decision tool**, built on the spec database.
@@ -108,7 +126,7 @@ Build **Phase 1 (tools + methodology) first** — every later page links to it.
 
 | Page | Volume/mo | KD | Competitor state |
 |---|---|---|---|
-| How Much Is 2 oz? (weight vs fluid oz) | 17,850 | 0–3 | nobody disambiguates the two readings |
+| How Much Is 2 oz? (weight vs fluid oz) | ~8,500 informational | 0–3 | nobody disambiguates the two readings |
 | How Long Until 2 PM? | 5,850 | 0 | static page at pos 10 |
 | How Big Is 2mm? | 5,250 | 0 | pos 1 but no tool, no magnification |
 | How Long Until 2:30 PM? | 4,950 | 0 | **lost** (was pos 11) |
@@ -117,8 +135,18 @@ Build **Phase 1 (tools + methodology) first** — every later page links to it.
 | Coke Can Dimensions | 3,150 | 0 | **lost** (was pos 1) |
 | 4cm to Inches | 2,000 | 0 | **lost** (was pos 6) |
 
-The "2 oz" family is the single biggest find: 17,850 searches/month at KD 0–3, and no
-competitor separates weight ounces from fluid ounces, so roughly half their answers are wrong.
+The "2 oz" family is the biggest find, but **the headline figure was corrected down**. The
+raw family totals 17,850/mo, yet a live SERP check on the bare head term "2 oz" (5,300/mo)
+returns Target, Walmart, Uline and Berlin Packaging — the dominant intent there is *buying
+2 oz containers*, not learning what 2 oz is. An informational page will not win that term.
+Realistic informational volume for this cluster is about 8,500/mo, concentrated in
+"how much is 2 oz" (5,700), "how much is 2 ounces" (1,800) and "what does 2 oz look like".
+Still the best single opportunity, because no competitor separates weight ounces from fluid
+ounces and roughly half their answers are therefore wrong.
+
+**Lesson for the rest of the roadmap: volume was taken from Ahrefs but intent was not
+verified per keyword.** Before committing to any page above ~1,000/mo, check the live SERP
+for commercial intent the way the 2 oz term was checked.
 
 39 of smartinches' 83 keywords (26,550 volume) were **lost** between crawls. Those are the
 cheapest wins — the SERP slot is literally vacant.
@@ -181,7 +209,7 @@ links with the tools, printables and spec database instead.
   `LEN()` formula; keep it green.
 - Answer-first: the number, then the explanation. Never bury the answer.
 - Every factual dimension needs a source and a verification date, or it does not ship.
-- Metric first, imperial toggle. Cover UK/EU/AU variants where they differ.
+- Imperial first (US audience), with the metric equivalent always shown alongside.
 - Schema per page type is specified in the TOPIC BRIEFS sheet — FAQPage is near-universal
   because PAA appears on 94% of these SERPs.
 

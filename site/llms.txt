@@ -1,0 +1,30 @@
+# MeasureBase
+
+> A measurement reference for a US audience. Unit converters, an actual-size
+> on-screen ruler, and product dimensions that publish their source and the
+> date each figure was last verified.
+
+Figures are given in US customary units first with the metric equivalent
+alongside. Where published sources disagree on a dimension, the page shows
+both figures and says which source each came from rather than picking one
+silently.
+
+## Tools
+- [Actual-size ruler](https://example.com/tools/actual-size-ruler/): renders real lengths at 1:1 on the reader's screen after a one-time card calibration.
+- [Countdown timer](https://example.com/tools/countdown/): live countdown to any clock time, with time-zone handling.
+- [Printable rulers](https://example.com/tools/printable-rulers/): 1:1 inch, cm and mm rules for Letter and A4, with a print-scale check square.
+- [How we measure](https://example.com/tools/how-we-measure/): the source hierarchy and tolerance policy behind every figure on the site.
+
+## Sections
+- [Length](https://example.com/length/): how long or how big a given measurement is, against familiar objects.
+- [Converters](https://example.com/convert/): working converters and reference charts, including nearest fractional inch.
+- [Product specs](https://example.com/specs/): sourced heights, diameters and circumferences for everyday products.
+- [Time](https://example.com/time/): live countdowns and time-ago calculations.
+- [Weight](https://example.com/weight/): what a given weight is, with objects weighed rather than estimated.
+- [Home sizes](https://example.com/home-sizes/): mattress, bedding and household dimensions with room clearance.
+- [Area](https://example.com/area/): acres, hectares and pitch sizes.
+- [Will it fit](https://example.com/fit/): clearance checks between an object and a space.
+
+## Optional
+- [Editorial policy](https://example.com/editorial-policy/)
+- [Corrections](https://example.com/corrections/)

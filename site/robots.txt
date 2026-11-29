@@ -1,0 +1,21 @@
+# MeasureBase — replace example.com with the real domain before launch.
+
+User-agent: *
+Allow: /
+Disallow: /search/
+
+# AI answer engines are deliberately allowed: being cited in AI Overviews and
+# chat answers is part of this site's strategy, and the sourcing on every page
+# is what makes it citable.
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml
