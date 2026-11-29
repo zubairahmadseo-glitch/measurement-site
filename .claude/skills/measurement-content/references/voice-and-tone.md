@@ -28,6 +28,7 @@ sound friendly.
 - Give the unit every time. "5.3 in (13.5 cm)", never a bare 5.3
 - Say "about" only when it is genuinely approximate, and then say how approximate
 - Second person for instructions, first person plural for what the site did
+- **Passive voice stays under 10%.** Active, direct sentences throughout
 
 ---
 
@@ -45,6 +46,17 @@ literally, simply, just, quite.
 - Colon-then-reveal sentences
 - Scare quotes around invented labels
 - "Worth noting", "needless to say", "at the end of the day"
+
+**Banned phrases in full:** "In this article we will" · "Looking for X?" · "It depends"
+without specifics · "Many people struggle" · "Without further ado" · "We hope you found this
+helpful" · "There are many types of X" · "Great question" · "Absolutely" · "Certainly" ·
+"As an AI" · "straightforward" · "dive into" · "game changer" · "it's worth noting" ·
+"significantly" · "transform" · "In today's world" · "It's important to note" · "Whether
+you're a beginner or an expert" · "Let's dive in" · "In conclusion" · "Look no further" ·
+"Have you ever wondered".
+
+**Fragmented emphasis patterns** — "Same size. Same weight." Two-word sentences used for
+rhythm read as generated text. Write the full sentence.
 
 **Vague quantifiers** where a number exists: several, many, a few, roughly, quite large.
 If a number is known, use it. If it is not, say it is not known.
@@ -70,6 +82,16 @@ First H2
 No introduction before the Quick Answer. No scene-setting. The competing pages in this niche
 run 3,000 to 5,000 words with the answer at paragraph eight; that is the gap this format
 exists to exploit.
+
+**Quick Answer has two limits at once: under 60 words AND under 320 characters.** Both, every
+time. That is what fits a featured snippet and what an AI Overview will lift whole.
+
+### Flow between sections
+
+Every section connects to the next. The last sentence or two of an H2 should raise the
+question the following H2 answers — not with a forced teaser like "Now let's look at...",
+but because the content itself leads there. If two H2s sit next to each other and the reader
+feels a gap, the transition is broken. Fix it.
 
 ### Quick Answer examples
 
@@ -123,6 +145,19 @@ Naming a competitor's error is fine when it is demonstrable and sourced. Sneerin
 ---
 
 ## Images
+
+Not every page needs one. Decide by page type.
+
+**Include a visual when:** the page shows what a size or weight looks like (every length and
+weight page), it compares options with several data points (a spec table or scale drawing),
+or it walks through a process (calibrating the ruler, printing to scale).
+
+**Skip the visual when:** the page is a pure converter where the tool is the content, or a
+short definition page where an image would be decoration.
+
+**When marking a placeholder:** say exactly what the image must show — "Photo: Coke can
+beside a steel rule, 12 oz, reading visible" — give alt-text direction, and place it
+immediately after the text it supports, never grouped at the end.
 
 - Real photographs, taken in-house, with a **scale object in frame** — a coin, a bank card,
   a steel rule

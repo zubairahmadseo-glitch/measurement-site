@@ -69,6 +69,22 @@ If two planned pages would answer the same question, stop and merge them before 
 This niche's competitors lose rankings to exactly this problem — magazineaura runs both
 `/6-inches` and `/6-inches-long` for one intent.
 
+**1D — Section child or standalone?** A section is one hub plus its genuine children. A
+broad subject bucket is not the same thing.
+
+> **The test:** does this page need its section's subject as context to exist at all? Would
+> it be meaningless without it?
+
+`/length/6-inches/` needs the length section — it is a child. "How to read a tape measure"
+stands on its own and merely relates to length — it is a standalone and belongs in
+`/guides/`, cross-linking into the sections rather than nested under one.
+
+Never inflate a section by dumping standalone articles under the nearest hub.
+
+**1E — Write the DO NOT COVER list.** Before structuring, list what the hub and the sibling
+pages already handle, so this page does not repeat them. This list goes in the brief and is
+checked again at audit.
+
 ---
 
 ## STEP 2 — KEYWORD RESEARCH: SHORT, MID AND LONG TAIL
@@ -202,14 +218,37 @@ Structure is decided **after** Steps 2–4, from two inputs together:
 - Tag every section `[MUST HAVE]` or `[DIFFERENTIATOR]`
 
 ### Per-section spec
-For each H2 record: format (paragraph / table / tool / step-by-step / list), word range,
-which keyword tier it serves, `[SOURCE]` flags where a figure needs a citation,
-`[INTERNAL LINK]` spots, `[IMAGE]` placeholders.
+For each H2 record:
+- **Format** — paragraph / table / tool / step-by-step / list. Whichever communicates fastest
+- **Word range** — what that section needs to answer its question, not a fixed target
+- **Keyword tier** it serves
+- **`[AEO BLOCK]`** — mark 2–3 sections that open with a 40–60 word direct-answer paragraph,
+  self-contained and snippet-ready. AI Overview appears on 54% of SERPs in this niche and
+  lifts these blocks whole
+- **`[GEO CITE]`** — flag where a specification, standard or named source must be cited.
+  Generative engines extract cited claims and ignore unsourced ones
+- **`[SOURCE]`** — any figure needing a verification badge
+- **`[INTERNAL LINK]`** spots with suggested anchor direction
+- **`[IMAGE]`** placeholders — see the image rules in `references/voice-and-tone.md`
+
+### Decide these three before writing
+- **Key Takeaways** — 5 bullets. Must not overlap the Quick Answer. Include on pages with
+  more than about 900 words; skip on short tool pages
+- **Conclusion** — include only when the page is actionable (how-to, fit check, printable).
+  Skip on pure reference pages where the Quick Answer and body already close the loop.
+  Adding one there is padding
+- **Safety note** — include where a reader might act on the figure and be harmed or lose
+  money: medical-context sizes (kidney stone, wound, dose), tyre tread minimums, load or
+  clearance figures, postal and airline limits. One or two lines, plain tone, not a legal
+  wall. Skip on pure concept pages
 
 ### Output before writing
 - 2–3 title options, all **under 60 characters**
 - Meta title (different from H1, under 60) and meta description (under 155)
-- Full H2/H3 outline with per-section specs
+- The section hub this page belongs to, or STANDALONE
+- **The unique angle for this page only**
+- **The DO NOT COVER list** from Step 1E
+- Full H2/H3 outline with per-section specs and `[AEO BLOCK]` / `[GEO CITE]` markers
 - The keyword table from Step 2D mapped onto the headings
 - FAQ questions — 4–6, taken from real PAA and autocomplete, never invented
 - Estimated word count
@@ -222,15 +261,50 @@ which keyword tier it serves, `[SOURCE]` flags where a figure needs a citation,
 
 Read `references/voice-and-tone.md` first.
 
-### Fixed elements on every page, in this order
-1. **H1** carrying the primary keyword
-2. **Quick Answer** — 40–60 words directly under the H1. The number, both units, nothing else
-3. **The tool**, where the page type has one — ruler on length pages, countdown on time
-   pages, converter on conversion pages
-4. **Source badge** on any page carrying a published specification
-5. Body sections per the Step 5 outline
-6. **FAQ** — 4–6 questions, 1–2 lines each, each self-contained
-7. **Internal links** per `CLAUDE.md` — 6–8 maximum
+### Page template
+
+```
+H1 — primary keyword, natural phrasing
+
+Quick Answer (AEO)
+  Under 60 words AND under 320 characters — both limits at once.
+  The number, both units, one useful qualifier. Self-contained and snippet-ready.
+  Nothing appears before it. No intro, no scene-setting.
+
+Key Takeaways  [pages over ~900 words]
+  5 bullets. No overlap with the Quick Answer.
+
+The tool  [where the page type has one]
+  Ruler on length pages, countdown on time pages, converter on conversion pages.
+
+Intro  [2 paragraphs maximum]
+  The reader clicked a title with one question. The first two or three sentences
+  must make clear this page answers it. No history, no "why this matters".
+
+Spec table + source badge  [specification pages]
+  SOURCE: ... · VERIFIED yyyy-mm-dd
+
+H2 sections
+  First sentence after each H2 is the direct answer.
+  Sections marked [AEO BLOCK] open with a 40-60 word snippet-ready paragraph.
+  Every H2 delivers new information.
+
+FAQ
+  4-6 questions from real PAA and autocomplete.
+  1-2 lines each, self-contained, genuinely new — never restating the body.
+  FAQPage JSON-LD.
+
+Conclusion  [only if actionable — see Step 5]
+  2-3 lines. The core takeaway and one concrete next step. Never "In conclusion".
+
+Safety note  [only where a reader could act and be harmed — see Step 5]
+
+Author attribution
+  End of page.
+
+Schema
+  FAQPage + the page-type schema from the TOPIC BRIEFS sheet.
+```
 
 ### Word count
 Quality over length. This site wins by being shorter than competitors, not longer.
@@ -285,12 +359,38 @@ section already exists elsewhere, rewrite it from a different angle or link to i
 Run every check in `references/audit-checklist.md`. Fix before delivering.
 
 Deliver in this order:
-1. The finished page — clean, ready to publish
-2. **Keyword report** — the three-tier table, where each keyword landed, which are verified
-3. **Competitor report** — the 8+ studied, gaps found, what we did differently
-4. **Source list** — every figure, its source, its verification date
-5. **Internal link list** — every link, live or bolded placeholder
-6. **Self-audit result** — every check, passed or failed
+
+1. **The finished page** — clean, ready to publish
+
+2. **Keyword and entity placement report**
+
+   | Keyword / entity | Tier | Section placed | Natural (Y/N) |
+   |---|---|---|---|
+
+3. **Unplaced keywords and entities** — anything from the analysis that could not be placed
+   naturally, with the reason. Never force one in to clear this list
+
+4. **Competitor report** — the 8+ studied, the gaps found, what we did differently, and the
+   words-before-the-answer count for each
+
+5. **Source list**
+
+   | Figure | Source | Primary/secondary | Link verified | Verification date |
+   |---|---|---|---|---|
+
+6. **Internal links used**
+
+   | Anchor text | URL | Section | Live or bolded placeholder |
+   |---|---|---|---|
+
+7. **External links used**
+
+   | Source | URL | Section | Why cited |
+   |---|---|---|---|
+
+8. **Missed instructions check** — review every instruction in this skill and in `CLAUDE.md`.
+   If anything was missed or compromised, say so here. If nothing was, state
+   "All instructions followed." Do not leave this out
 
 Then update the roadmap: mark the row Published and note any change to the planned keyword
 or URL.

@@ -49,7 +49,17 @@ grep -oin "PRIMARY KEYWORD" path/to/page.html | head
 
 ## 5. Structure
 
-- [ ] Quick Answer directly under H1, 40–60 words, nothing before it
+- [ ] Quick Answer directly under H1 — **under 60 words AND under 320 characters**
+- [ ] Nothing appears before the Quick Answer
+- [ ] Key Takeaways present on pages over ~900 words, and do not overlap the Quick Answer
+- [ ] 2–3 sections carry an `[AEO BLOCK]` opening paragraph, 40–60 words, self-contained
+- [ ] Every `[GEO CITE]` flag resolved with a named, linked, verified source
+- [ ] Conclusion present only if the page is actionable; absent otherwise
+- [ ] Safety note present only where a reader could act and be harmed
+- [ ] Author attribution present at the end
+- [ ] Section is correct: a child of its hub, or STANDALONE in /guides/ — apply the test in
+      Step 1D
+- [ ] Nothing on the DO NOT COVER list appears on this page
 - [ ] The tool appears above the fold on tool-bearing page types
 - [ ] First table, tool or visual inside the first 25%
 - [ ] Every H2 answers one specific question
@@ -109,6 +119,10 @@ print('schema ok')
 - [ ] Imperial first with metric alongside, every figure
 - [ ] Fractions given where a trade reader wants them
 - [ ] FAQ answers self-contained and quotable on their own
+- [ ] Passive voice under 10%
+- [ ] Every section bridges into the next — no abrupt jumps
+- [ ] FAQ answers are genuinely new, not restating the body
+- [ ] No fragmented two-word emphasis sentences
 - [ ] Read the whole page aloud once. Anything that sounds padded is padded
 
 ---
@@ -116,10 +130,14 @@ print('schema ok')
 ## Delivery
 
 1. The finished page
-2. Keyword report — three-tier table, where each landed, verified or not
-3. Competitor report — the 8+, gaps, what we did differently
-4. Source list — every figure, source, verification date
-5. Internal link list — live links and bolded placeholders
-6. This checklist, with each item marked
+2. Keyword and entity placement report — tier, section, natural Y/N
+3. Unplaced keywords and entities, with reasons
+4. Competitor report — the 8+, gaps, words-before-the-answer per competitor
+5. Source list — figure, source, primary/secondary, link verified, date
+6. Internal links used — anchor, URL, section, live or placeholder
+7. External links used — source, URL, section, why cited
+8. **Missed instructions check** — anything missed or compromised, or
+   "All instructions followed"
+9. This checklist, with each item marked
 
 Then mark the roadmap row Published.
