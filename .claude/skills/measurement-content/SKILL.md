@@ -1,6 +1,6 @@
 ---
 name: "measurement-content"
-description: "Use this skill for ANY content task on the measurement / unit-conversion reference site (MeasureBase) — writing an article, building a content brief, keyword research, competitor research, SERP and intent analysis, internal linking, or auditing a published page. Trigger whenever the user asks for the next topic, the next article, a blog post, a page from the roadmap, or content for any of the site's sections: length, weight, convert, specs, time, home-sizes, area, fit, tools or guides. Also trigger on any reference to the roadmap workbook, to a planned URL such as /length/6-inches/ or /specs/coke-can/, or to competitors sizedimension.com, measureszone.com, smartinches.com, feet2inches.com, magazineaura.com, measuralogic.com or inchcalculator.com. Trigger on: \"write the next article\", \"next topic\", \"write a page\", \"content brief\", \"audit this page\"."
+description: "Use this skill for ANY content task on the measurement / unit-conversion reference site (MeasureTimes) — writing an article, building a content brief, keyword research, competitor research, SERP and intent analysis, internal linking, or auditing a published page. Trigger whenever the user asks for the next topic, the next article, a blog post, a page from the roadmap, or content for any of the site's sections: length, weight, convert, specs, time, home-sizes, area, fit, tools or guides. Also trigger on any reference to the roadmap workbook, to a planned URL such as /length/6-inches/ or /specs/coke-can/, or to competitors sizedimension.com, measureszone.com, smartinches.com, feet2inches.com, magazineaura.com, measuralogic.com or inchcalculator.com. Trigger on: \"write the next article\", \"next topic\", \"write a page\", \"content brief\", \"audit this page\"."
 ---
 
 # Measurement site — article writing skill
@@ -21,8 +21,8 @@ Read these before writing:
 
 ## SITE IDENTITY
 
-- **Site:** MeasureBase (working name — check `site/index.html` for the current brand)
-- **Domain:** not registered yet. Every absolute URL in the repo is `example.com`
+- **Site:** MeasureTimes
+- **Domain:** measuretimes.com
 - **Audience:** United States. Imperial first, metric equivalent always shown alongside
 - **Monetization:** AdSense display + sold guest posts in `/guides/` only
 - **Tone:** reference work, not magazine. Answer first, explanation second

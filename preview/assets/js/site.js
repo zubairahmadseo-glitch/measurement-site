@@ -1,4 +1,4 @@
-/* MeasureBase — site behaviour.
+/* MeasureTimes — site behaviour.
    Progressive enhancement: all copy and every link is in the HTML already.
    US audience, so imperial units are listed first in every category. */
 (function () {

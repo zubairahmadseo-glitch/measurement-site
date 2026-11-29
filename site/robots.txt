@@ -1,4 +1,4 @@
-# MeasureBase — replace example.com with the real domain before launch.
+# MeasureTimes
 
 User-agent: *
 Allow: /
@@ -17,4 +17,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://example.com/sitemap.xml
+Sitemap: https://measuretimes.com/sitemap.xml

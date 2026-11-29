@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the MeasureBase static site, and a flat-file copy for artifact preview.
+"""Generate the MeasureTimes static site, and a flat-file copy for artifact preview.
 
 Every page shares one header and footer defined here, so navigation, internal
 linking and legal links stay consistent across the whole site. Edit the PAGES
@@ -20,8 +20,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 PREVIEW = ROOT / "preview"
 
-BRAND = "MeasureBase"
-DOMAIN = "https://example.com"
+BRAND = "MeasureTimes"
+DOMAIN = "https://measuretimes.com"
 YEAR = "2026"
 TODAY = "2026-11-29"
 
@@ -98,7 +98,7 @@ def header(active):
   <div class="wrap header-in">
     <a class="brand" href="/" aria-label="{BRAND} home">
       <span class="mark">{svg("ruler", 18, 1.8)}</span>
-      <span class="wordmark">Measure<b>Base</b></span>
+      <span class="wordmark">Measure<b>Times</b></span>
     </a>
     <ul class="nav" id="primary-nav" aria-label="Primary">{nav}
       <li><a class="navlink" href="/advertise/">Advertise</a></li>
@@ -1069,7 +1069,7 @@ def main():
             inner = re.search(r"<body>(.*)</body>", pv, re.S).group(1)
             inner = inner.replace('<script src="assets/js/site.js" defer></script>', "")
             (ROOT / ".artifact-root.html").write_text(
-                "<title>MeasureBase Website</title>\n"
+                "<title>MeasureTimes Website</title>\n"
                 '<meta name="claude:viewport-fit-sides" content="cover">\n'
                 '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
                 '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'

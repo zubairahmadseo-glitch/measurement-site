@@ -14,7 +14,8 @@ These override anything in the research that contradicts them.
   cluster (23,900/mo) is a *strong* target despite its low dwell time, and the fit-check
   cluster matters less than first assumed. Selling guest posts needs visible authority, so
   the methodology page and a real editorial policy carry commercial weight.
-- **Domain: brand new, none registered yet.** Expect 6–12 months before meaningful ranking.
+- **Domain: measuretimes.com**, registered 29 Nov 2026. Brand name **MeasureTimes**. Expect
+  6–12 months before meaningful ranking.
   Build the tools and link magnets first — they are what earn the links a new domain lacks.
 - **Build resource: Claude writes the pages, content and tools. The owner has a developer
   available** for anything that needs one. So interactive tools are in scope.
