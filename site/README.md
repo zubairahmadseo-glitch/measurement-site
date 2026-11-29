@@ -36,3 +36,16 @@ resolve, no duplicate IDs. The converter was exercised in the browser:
 - Imperial first with the metric equivalent alongside — US audience.
 - Every dimension carries a source and a verification date, or it does not ship.
 - Max 6–8 internal links in body copy; see the linking rules in the root `CLAUDE.md`.
+
+## Design preview
+
+`.preview.html` at the repository root is a generated single-file copy of this
+homepage, published as a Claude Artifact for live review. Regenerate it with:
+
+```bash
+python3 tools/build-preview.py
+```
+
+It is tracked in git rather than ignored because the artifact is published from
+that exact path — publishing from a different path would create a second
+artifact under a new URL. Edit `site/index.html`, then rebuild the preview.
