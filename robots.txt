@@ -1,0 +1,20 @@
+# MeasureTimes
+
+User-agent: *
+Allow: /
+Disallow: /search/
+
+# AI answer engines are deliberately allowed. AI Overview appears on 54% of the
+# SERPs in this niche, and the sourcing on every page is what makes it citable.
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://measuretimes.com/sitemap.xml
