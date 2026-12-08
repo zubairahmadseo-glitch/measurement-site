@@ -31,24 +31,12 @@ TODAY = "2026-11-29"
 NAV = [
     ("Tools", "tools", [
         ("Quick converter", "/convert/", "Length, weight, volume and temperature", "swap"),
-        ("Actual-size ruler", "/tools/actual-size-ruler/", "Calibrate once, see true 1:1 on your screen", "ruler"),
-        ("Countdown timer", "/tools/countdown/", "Live countdown to any clock time", "clock"),
-        ("Printable rulers", "/tools/printable-rulers/", "Free 1:1 PDFs for Letter and A4", "file"),
-    ]),
-    ("Measurements", "meas", [
-        ("Length", "/length/", "How long or how big a measurement really is", "ruler"),
-        ("Weight", "/weight/", "What a weight is, with objects actually weighed", "scale"),
-        ("Area &amp; land", "/area/", "Acres, hectares and pitch sizes", "map"),
-        ("Time countdowns", "/time/", "How long until, and what time it was", "clock"),
-    ]),
-    ("Product sizes", "prod", [
-        ("Product specs", "/specs/", "Cans, cards and packaging, each with its source", "box"),
-        ("Home sizes", "/home-sizes/", "Beds, bedding and household dimensions", "home"),
-        ("Will it fit", "/fit/", "Clearance checks between an object and a space", "check"),
+        ("Actual-size ruler", "/actual-size-ruler/", "Calibrate once, see true 1:1 on your screen", "ruler"),
+        ("Countdown timer", "/countdown-timer/", "Live countdown to any clock time", "clock"),
     ]),
     ("About", "about", [
         ("About us", "/about/", "Who runs this and why it exists", "info"),
-        ("How we measure", "/tools/how-we-measure/", "The source hierarchy behind every figure", "check"),
+        ("How we measure", "/how-we-measure/", "The source hierarchy behind every figure", "check"),
         ("Editorial policy", "/editorial-policy/", "Standards every page is held to", "file"),
         ("Corrections", "/corrections/", "Report a figure that looks wrong", "alert"),
         ("Contact", "/contact/", "Reach the team", "mail"),
@@ -92,7 +80,6 @@ def header(active):
             f'stroke-width="2.6" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>'
             f'<div class="dropdown" id="dd-{key}" hidden>{links}</div></li>')
     nav = "".join(items)
-    wfu_cur = ' aria-current="page"' if active == "/write-for-us/" else ""
     return f'''<a class="skip" href="#main">Skip to main content</a>
 <header class="site-header">
   <div class="wrap header-in">
@@ -100,11 +87,8 @@ def header(active):
       <span class="mark">{svg("ruler", 18, 1.8)}</span>
       <span class="wordmark">Measure<b>Times</b></span>
     </a>
-    <ul class="nav" id="primary-nav" aria-label="Primary">{nav}
-      <li><a class="navlink" href="/advertise/">Advertise</a></li>
-    </ul>
+    <ul class="nav" id="primary-nav" aria-label="Primary">{nav}</ul>
     <div class="hdr-end">
-      <a class="btn btn-primary btn-sm" href="/write-for-us/"{wfu_cur}>{svg("pen", 14, 2)} Write for us</a>
       <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch color theme">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       </button>
@@ -117,53 +101,28 @@ def header(active):
 
 
 FOOTER = f'''<footer class="site-footer">
-  <div class="foot-cta">
-    <div class="wrap foot-cta-in">
-      <div>
-        <h2>Want to publish on {BRAND}?</h2>
-        <p>We accept a small number of guest contributions each month, and we sell display placements. Both are reviewed by a human before anything goes live.</p>
-      </div>
-      <div style="display:flex;gap:.6rem;flex-wrap:wrap">
-        <a class="btn btn-primary" href="/write-for-us/">Write for us</a>
-        <a class="btn btn-onbrand" href="/advertise/">Advertise</a>
-      </div>
-    </div>
-  </div>
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-col"><h3>Tools</h3><ul>
         <li><a href="/convert/">Quick converter</a></li>
-        <li><a href="/tools/actual-size-ruler/">Actual-size ruler</a></li>
-        <li><a href="/tools/countdown/">Countdown timer</a></li>
-        <li><a href="/tools/printable-rulers/">Printable rulers</a></li>
+        <li><a href="/actual-size-ruler/">Actual-size ruler</a></li>
+        <li><a href="/countdown-timer/">Countdown timer</a></li>
         <li><a href="/tools/">All tools</a></li></ul></div>
-      <div class="foot-col"><h3>Measurements</h3><ul>
-        <li><a href="/length/">Length</a></li>
-        <li><a href="/weight/">Weight</a></li>
-        <li><a href="/area/">Area &amp; land</a></li>
-        <li><a href="/time/">Time countdowns</a></li></ul></div>
-      <div class="foot-col"><h3>Product sizes</h3><ul>
-        <li><a href="/specs/">Product specs</a></li>
-        <li><a href="/home-sizes/">Home sizes</a></li>
-        <li><a href="/fit/">Will it fit</a></li></ul></div>
-      <div class="foot-col"><h3>Work with us</h3><ul>
-        <li><a href="/write-for-us/">Write for us</a></li>
-        <li><a href="/advertise/">Advertise</a></li>
-        <li><a href="/contact/">Contact</a></li></ul></div>
       <div class="foot-col"><h3>About</h3><ul>
         <li><a href="/about/">About us</a></li>
-        <li><a href="/tools/how-we-measure/">How we measure</a></li>
+        <li><a href="/how-we-measure/">How we measure</a></li>
         <li><a href="/editorial-policy/">Editorial policy</a></li>
-        <li><a href="/corrections/">Corrections</a></li></ul></div>
+        <li><a href="/corrections/">Corrections</a></li>
+        <li><a href="/contact/">Contact</a></li></ul></div>
+      <div class="foot-col"><h3>Legal</h3><ul>
+        <li><a href="/privacy-policy/">Privacy policy</a></li>
+        <li><a href="/cookie-policy/">Cookie policy</a></li>
+        <li><a href="/terms/">Terms of use</a></li>
+        <li><a href="/disclaimer/">Disclaimer</a></li></ul></div>
     </div>
     <div class="foot-bar">
       <span>© <span class="num">{YEAR}</span> {BRAND}</span>
-      <nav aria-label="Legal">
-        <a href="/privacy-policy/">Privacy</a>
-        <a href="/cookie-policy/">Cookies</a>
-        <a href="/terms/">Terms</a>
-        <a href="/disclaimer/">Disclaimer</a>
-      </nav>
+      <span>Measurement reference · United States</span>
     </div>
   </div>
 </footer>'''
@@ -245,9 +204,9 @@ CONVERTER = f'''<form class="tool-card" id="converter" novalidate>
     </output>
   </div>
   <div class="tool-foot">
-    <a href="/tools/actual-size-ruler/">See it at actual size</a>
+    <a href="/actual-size-ruler/">See it at actual size</a>
     <a href="/convert/">All converters</a>
-    <a href="/tools/printable-rulers/">Printable rulers</a>
+    <a href="/tools/">All tools</a>
   </div>
 </form>'''
 
@@ -277,13 +236,13 @@ def notready(what):
 # --------------------------------------------------------------------------
 HOME_BODY = f'''<div class="hero"><div class="wrap hero-in">
   <div class="hero-copy">
-    <span class="eyebrow eyebrow-light">Measurement reference · United States</span>
+    <span class="eyebrow">Measurement reference · United States</span>
     <h1>Measurements you can actually check</h1>
-    <p class="lede">Converters that work, a ruler that shows true size on your screen, and product
-      dimensions that name their source. Built because most measurement pages are a thousand words
-      of guessing wrapped around one number.</p>
+    <p class="lede">Converters that work, a ruler that shows true size on your screen, and every
+      figure sourced. Built because most measurement pages are a thousand words of guessing
+      wrapped around one number.</p>
     <div class="hero-cta">
-      <a class="btn btn-primary" href="/tools/actual-size-ruler/">{svg("ruler", 15, 2)} Try the actual-size ruler</a>
+      <a class="btn btn-primary" href="/actual-size-ruler/">{svg("ruler", 15, 2)} Try the actual-size ruler</a>
       <a class="btn btn-onbrand" href="/tools/">Browse all tools</a>
     </div>
     <div class="ticks">
@@ -295,55 +254,19 @@ HOME_BODY = f'''<div class="hero"><div class="wrap hero-in">
   {CONVERTER}
 </div></div>
 
-<section class="wrap">
-  <div class="sec-head"><span class="eyebrow">Start here</span><h2>Most looked up</h2>
-    <p>The questions people ask most often, each answered on one page with the number first.</p></div>
-  <div class="chips">
-    <a class="chip" href="/weight/2-ounces/">How much is 2 oz? <span class="v">weight vs fluid</span></a>
-    <a class="chip" href="/length/2mm/">How big is 2mm? <span class="v">0.079 in</span></a>
-    <a class="chip" href="/time/until/2-pm/">How long until 2 PM? <span class="v">live</span></a>
-    <a class="chip" href="/length/500-feet/">How far is 500 feet? <span class="v">152.4 m</span></a>
-    <a class="chip" href="/length/4cm/">4cm to inches <span class="v">1.575 in</span></a>
-    <a class="chip" href="/weight/500-grams/">How heavy is 500 g? <span class="v">1.10 lb</span></a>
-    <a class="chip" href="/specs/coke-can/">Coke can dimensions</a>
-    <a class="chip" href="/length/6-inches/">How long is 6 inches? <span class="v">15.24 cm</span></a>
-    <a class="chip" href="/specs/pokemon-card/">Pokémon card size <span class="v">63 × 88 mm</span></a>
-    <a class="chip" href="/home-sizes/queen-bed/">Queen bed dimensions</a>
-    <a class="chip" href="/specs/paper-sizes/">A4 vs US Letter</a>
-    <a class="chip" href="/length/12-inches/">How long is 12 inches? <span class="v">1 ft</span></a>
-  </div>
-</section>
-
-{AD}
-
 <div class="band-surface"><section class="wrap">
   <div class="sec-head"><span class="eyebrow">What makes this different</span>
     <h2>Three tools no other measurement site has</h2>
     <p>Six competing sites were checked page by page. Not one of them has a working calculator —
       they describe a measurement in three thousand words instead. These show it to you.</p></div>
   <div class="grid g-3">
-    {card("/tools/actual-size-ruler/", "Actual-size ruler", "Line a bank card up against your screen once, and every length renders at true 1:1 on your own display. Inches, centimeters and millimeters.", "Calibrates in 10 seconds", "ruler", True, "Open the ruler")}
-    {card("/tools/countdown/", "Live countdown", "Ask how long until 2:30 PM and get a ticking clock, not an article. Handles your time zone and rolls over to tomorrow once the time has passed.", "Updates every second", "clock", True, "Open the countdown")}
-    {card("/tools/printable-rulers/", "Printable rulers", "Inch, centimeter and millimeter rules for Letter and A4, plus a drill and bolt gauge. Every sheet carries a check square so you can confirm it printed to scale.", "Free PDFs", "file", True, "Get the PDFs")}
+    {card("/actual-size-ruler/", "Actual-size ruler", "Line a bank card up against your screen once, and every length renders at true 1:1 on your own display. Inches, centimeters and millimeters.", "Calibrates in 10 seconds", "ruler", True, "Open the ruler")}
+    {card("/countdown-timer/", "Countdown timer", "Ask how long until 2:30 PM and get a ticking clock, not an article. Handles your time zone and rolls over to tomorrow once the time has passed.", "Updates every second", "clock", True, "Open the countdown")}
+    {card("/convert/", "Quick converter", "Length, weight, volume and temperature, with the nearest fraction of an inch alongside the decimal — the marking you can actually find on a rule.", "Four categories", "swap", True, "Start converting")}
   </div>
 </section></div>
 
-<section class="wrap">
-  <div class="sec-head"><span class="eyebrow">Browse</span><h2>Every section</h2>
-    <p>Each section owns one kind of question, so you land on the page that answers yours
-      rather than a near-miss.</p></div>
-  <div class="grid g-3">
-    {card("/length/", "Length", "How long or how big a measurement actually is, shown against objects you already know.", "inches · feet · cm · mm", "ruler", False, "Browse")}
-    {card("/convert/", "Converters", "Working converters with full reference charts, including the nearest fraction of an inch.", "length · weight · volume · temp", "swap", False, "Convert")}
-    {card("/specs/", "Product specs", "Heights, diameters and circumferences for everyday products, each with its source.", "cans · cards · bottles", "box", False, "Browse")}
-    {card("/time/", "Time countdowns", "How long until a given time, and what time it was a given number of hours ago.", "live clocks · time zones", "clock", False, "Browse")}
-    {card("/weight/", "Weight", "What a weight feels like in the hand, with objects weighed on a scale rather than guessed.", "ounces · pounds · grams", "scale", False, "Browse")}
-    {card("/home-sizes/", "Home sizes", "Mattress, bedding and household dimensions, with the room clearance each one needs.", "beds · bedding · bins", "home", False, "Browse")}
-    {card("/area/", "Area and land", "Acres, hectares and pitch sizes, set against places and distances you can picture.", "acres · hectares · sq ft", "map", False, "Browse")}
-    {card("/fit/", "Will it fit", "Whether a thing fits a space — cup holder, carry-on, shelf — with the clearance in millimeters.", "clearance checks", "check", False, "Check")}
-    {card("/tools/", "Tools and printables", "The ruler, the countdown, the printable sheets, and how every measurement here is taken.", "rulers · PDFs · method", "file", False, "Browse")}
-  </div>
-</section>
+{AD}
 
 <div class="band-tint"><section class="wrap">
   <div class="grid g-2" style="gap:2.5rem">
@@ -356,13 +279,13 @@ HOME_BODY = f'''<div class="hero"><div class="wrap hero-in">
       <p style="margin-bottom:.8rem"><span class="verified">{svg("check", 11, 2.6)} SOURCE: MANUFACTURER SPEC · VERIFIED {TODAY}</span></p>
       <p style="font-size:.93rem;color:var(--ink-2)">Each specification page carries a mark like that,
         naming the source and the date the figure was last checked.</p>
-      <p style="margin-top:1rem"><a class="btn btn-ghost" href="/tools/how-we-measure/">Read the full method</a></p>
+      <p style="margin-top:1rem"><a class="btn btn-ghost" href="/how-we-measure/">Read the full method</a></p>
     </div>
     <div>
       <h3 style="margin-bottom:.8rem">The order we trust sources in</h3>
       <ol class="steps">
-        <li><div><strong>Manufacturer specification</strong><span>The maker's own published drawing or data sheet. Used wherever one exists.</span></div></li>
-        <li><div><strong>Standards body</strong><span>ISO, ANSI, NATO or a sport's governing body, where the product is defined by a standard.</span></div></li>
+        <li><div><strong>Manufacturer specification</strong><span>The maker\'s own published drawing or data sheet. Used wherever one exists.</span></div></li>
+        <li><div><strong>Standards body</strong><span>ISO, ANSI, NATO or a sport\'s governing body, where the product is defined by a standard.</span></div></li>
         <li><div><strong>Retailer listing</strong><span>Only when no specification exists, and only where several retailers agree.</span></div></li>
         <li><div><strong>Our own measurement</strong><span>Taken with a digital caliper and published with a photograph of the reading.</span></div></li>
       </ol>
@@ -379,11 +302,10 @@ TOOLS_BODY = f'''{pagehead("Tools", "Working calculators and printable sheets. E
 <section class="wrap">
   <div class="grid g-2">
     {card("/convert/", "Quick converter", "Length, weight, volume and temperature in one place, with the nearest fraction of an inch for trade work.", "Live", "swap", True, "Convert")}
-    {card("/tools/actual-size-ruler/", "Actual-size ruler", "Calibrate against a bank card once, then see any measurement at true 1:1 on your own screen.", "Live", "ruler", True, "Open")}
-    {card("/tools/countdown/", "Countdown timer", "A ticking countdown to any clock time, with time-zone handling and correct rollover past midnight.", "Live", "clock", True, "Open")}
-    {card("/tools/printable-rulers/", "Printable rulers", "1:1 inch, centimeter and millimeter rules for Letter and A4, with a print-scale check square.", "Planned", "file", False, "View")}
+    {card("/actual-size-ruler/", "Actual-size ruler", "Calibrate against a bank card once, then see any measurement at true 1:1 on your own screen.", "Live", "ruler", True, "Open")}
+    {card("/countdown-timer/", "Countdown timer", "A ticking countdown to any clock time, with time-zone handling and correct rollover past midnight.", "Live", "clock", True, "Open")}
   </div>
-  <div style="margin-top:2rem">{card("/tools/how-we-measure/", "How we measure", "The source hierarchy, the tolerance policy and the correction process behind every figure on this site.", "", "check", False, "Read the method")}</div>
+  <div style="margin-top:2rem">{card("/how-we-measure/", "How we measure", "The source hierarchy, the tolerance policy and the correction process behind every figure on this site.", "", "check", False, "Read the method")}</div>
 </section>
 {AD}'''
 
@@ -420,7 +342,7 @@ RULER_BODY = f'''{pagehead("Actual-size ruler", "Calibrate once against a bank c
         </div>
         <div class="ruler-stage"><canvas id="ruler-canvas" class="ruler-canvas" width="600" height="92" role="img" aria-label="On-screen ruler drawn to your calibrated scale"></canvas></div>
         <p style="font-size:.84rem;color:var(--ink-3)">Scroll the ruler sideways if it runs past the
-          edge. For anything longer than your screen, print a <a href="/tools/printable-rulers/">paper ruler</a> instead.</p>
+          edge. For anything longer than your screen, use a physical tape.</p>
       </div>
     </div>
   </div>
@@ -450,7 +372,7 @@ COUNTDOWN_BODY = f'''{pagehead("Countdown timer", "A live countdown to any clock
       </div>
       <p id="cd-msg" style="font-size:.95rem;color:var(--ink-2)"></p>
     </div>
-    <div class="tool-foot"><a href="/time/">All countdown pages</a><a href="/convert/">Quick converter</a></div>
+    <div class="tool-foot"><a href="/tools/">All tools</a><a href="/convert/">Quick converter</a></div>
   </div>
   <div class="callout" style="margin-top:2rem;max-width:640px">
     <h3>Why this is a tool and not an article</h3>
@@ -545,7 +467,7 @@ SPECS_BODY = hub_page(
  [],
  "This is the part of the site that is hardest to copy. Every figure names its source and the date it "
  "was last checked, and where published sources disagree the page shows both rather than picking one "
- "quietly. The <a href=\"/tools/how-we-measure/\">method page</a> explains the hierarchy.",
+ "quietly. The <a href=\"/how-we-measure/\">method page</a> explains the hierarchy.",
  [("/specs/coke-can/","Coke can dimensions","US 12 oz, EU 330 ml, slim and mini — height, diameter and circumference.","3,150 searches/mo","box"),
   ("/specs/red-bull-can/","Red Bull can dimensions","Every market size, with the contradictory published figures named and resolved.","","box"),
   ("/specs/pringles-can/","Pringles can dimensions","All four tube sizes, including the internal usable depth nobody else publishes.","","box"),
@@ -557,7 +479,7 @@ SPECS_BODY = hub_page(
 TIME_BODY = hub_page(
  "Time countdowns", "How long until a given time, and what time it was a given number of hours ago.",
  [],
- "Every page in this section is driven by the same live <a href=\"/tools/countdown/\">countdown engine</a>, "
+ "Every page in this section is driven by the same live <a href=\"/countdown-timer/\">countdown engine</a>, "
  "so it answers with a ticking clock instead of an article. The leading competing page for this "
  "question runs to 3,830 words and contains no countdown at all.",
  [("/time/until/2-pm/","How long until 2 PM?","Live countdown, time zones, and the &ldquo;from 9am&rdquo; variants people actually type.","5,850 searches/mo","clock"),
@@ -615,13 +537,6 @@ CONVERT_BODY = f'''{pagehead("Converters", "Working converters with full referen
           both, because recipes cross the Atlantic constantly and a competing page in this niche
           gets this wrong.</p></div>
     </div>
-  </div>
-  {notready("Individual converter pages — inches to cm, mm to inches, feet to cm and the rest — each with a full reference chart.")}
-  <div class="grid g-4" style="margin-top:1.5rem">
-    {card("/convert/inches-to-cm/","Inches to cm","With fractional inches and a 1–100 chart.","","swap",False,"View")}
-    {card("/convert/cm-to-inches/","cm to inches","With a nearest-fraction column.","","swap",False,"View")}
-    {card("/convert/mm-to-inches/","mm to inches","Plus a drill and bolt size cross-reference.","","swap",False,"View")}
-    {card("/convert/ml-to-oz/","ml to oz","With the US and UK fluid ounce switch.","","swap",False,"View")}
   </div>
 </section>
 {AD}'''
@@ -800,8 +715,6 @@ CONTACT_BODY = f'''{pagehead("Contact", "Corrections, contributions, advertising
       <h2>Pick the fastest route</h2>
       <ul>
         <li><strong>A number looks wrong</strong> — use the <a href="/corrections/">corrections page</a>. It goes straight to whoever can check it against the source.</li>
-        <li><strong>You want to contribute</strong> — read <a href="/write-for-us/">write for us</a> first, then pitch from there. It tells you what we take and what we decline.</li>
-        <li><strong>Advertising or sponsorship</strong> — the <a href="/advertise/">advertise page</a> has the form and what is available.</li>
         <li><strong>Anything else</strong> — the form here.</li>
       </ul>
       <div class="callout">
@@ -830,7 +743,7 @@ EDITORIAL_BODY = f'''{pagehead("Editorial policy", "The standards every page her
 <section class="wrap"><div class="prose">
   <h2>Accuracy</h2>
   <p>Every dimension, weight and conversion published here is traceable to a source, following the
-    hierarchy set out on the <a href="/tools/how-we-measure/">how we measure</a> page. A figure we
+    hierarchy set out on the <a href="/how-we-measure/">how we measure</a> page. A figure we
     cannot source does not go on the page. Where credible sources disagree, we show both and say
     which we would use.</p>
 
@@ -931,7 +844,7 @@ COOKIE_BODY = legal("Cookie policy", "Which cookies this site sets, what each on
 TERMS_BODY = legal("Terms of use", "The terms you accept by using this site.", [
  ("Using the site", "<p>You may read, print and link to anything here for your own use. You may not copy the content onto another site, republish it, or scrape it at scale for redistribution.</p>"),
  ("Our content", "<p>Text, diagrams, photographs and printable sheets on this site are ours or licensed to us. The measurements themselves are facts and belong to nobody; the way they are presented, checked and written up is the part that is protected.</p>"),
- ("Contributions", "<p>If you submit a contribution you confirm it is your own original work and that you have the right to publish it. You keep the copyright and grant us the right to publish and keep it online. Terms for contributions are on the <a href=\"/write-for-us/\">write for us</a> page.</p>"),
+ ("Contributions", "<p>If you submit a contribution you confirm it is your own original work and that you have the right to publish it. You keep the copyright and grant us the right to publish and keep it online.</p>"),
  ("Accuracy and liability", "<p>We go to considerable lengths to publish correct figures and to cite them, and we fix mistakes when they are reported. Even so, measurements here are provided for general reference. Check a physical measurement yourself before cutting, buying, building or shipping anything where being wrong would cost you. We are not liable for loss arising from reliance on a figure published here, to the extent the law allows us to say so.</p>"),
  ("Links out", "<p>Links to other sites are for reference. We do not control them and are not responsible for what they contain.</p>"),
  ("Changes", "<p>These terms may change. Continuing to use the site after a change means you accept the current version.</p>"),
@@ -951,39 +864,21 @@ DISCLAIMER_BODY = legal("Disclaimer", "What this site is, and what it is not.", 
 # --------------------------------------------------------------------------
 PAGES = [
  ("/", "index.html", f"{BRAND} — Measurements You Can Check",
-  "Unit converters, an actual-size on-screen ruler and product dimensions that name their source. Answer first, explanation after.", HOME_BODY),
+  "Unit converters, an actual-size on-screen ruler and measurements that name their source. Answer first, explanation after.", HOME_BODY),
  ("/tools/", "tools.html", f"Measurement Tools — {BRAND}",
-  "Working converters, an actual-size screen ruler, a live countdown timer and printable 1:1 rulers.", TOOLS_BODY),
- ("/tools/actual-size-ruler/", "tools-actual-size-ruler.html", f"Actual Size Ruler Online — {BRAND}",
+  "A working converter, an actual-size screen ruler and a live countdown timer.", TOOLS_BODY),
+ ("/actual-size-ruler/", "actual-size-ruler.html", f"Actual Size Ruler Online — {BRAND}",
   "Calibrate against a bank card and read true inches and centimeters straight off your screen. Works on any display.", RULER_BODY),
- ("/tools/countdown/", "tools-countdown.html", f"Countdown Timer to Any Time — {BRAND}",
+ ("/countdown-timer/", "countdown-timer.html", f"Countdown Timer to Any Time — {BRAND}",
   "A live countdown to any clock time, in your own time zone, with correct rollover past midnight.", COUNTDOWN_BODY),
- ("/tools/how-we-measure/", "tools-how-we-measure.html", f"How We Measure and Source Dimensions — {BRAND}",
+ ("/convert/", "convert.html", f"Unit Converter — {BRAND}",
+  "Convert length, weight, volume and temperature, with the nearest fraction of an inch and the exact definitions behind each unit.", CONVERT_BODY),
+ ("/how-we-measure/", "how-we-measure.html", f"How We Measure and Source Dimensions — {BRAND}",
   "The source hierarchy, tolerance policy and correction process behind every figure on this site.", HOWWE_BODY),
- ("/convert/", "convert.html", f"Unit Converters — {BRAND}",
-  "Convert length, weight, volume and temperature, with the nearest fraction of an inch and exact definitions.", CONVERT_BODY),
- ("/length/", "length.html", f"Length Guide: Inches, Feet and Metric — {BRAND}",
-  "How long or how big a measurement really is, shown at actual size and against objects you already know.", LENGTH_BODY),
- ("/weight/", "weight.html", f"Weight Reference: How Heavy Is It — {BRAND}",
-  "What a weight actually is, with objects weighed on a scale and weight ounces kept separate from fluid ounces.", WEIGHT_BODY),
- ("/specs/", "specs.html", f"Product Dimensions and Specs — {BRAND}",
-  "Heights, diameters and circumferences for everyday products, each one sourced and dated.", SPECS_BODY),
- ("/time/", "time.html", f"Time Countdowns: How Long Until — {BRAND}",
-  "Live countdowns to any clock time, and what time it was a given number of hours ago.", TIME_BODY),
- ("/home-sizes/", "home-sizes.html", f"Bed and Home Size Charts — {BRAND}",
-  "Mattress, bedding and household dimensions, with the room clearance each one needs.", HOMESIZES_BODY),
- ("/area/", "area.html", f"Area and Land Size Guide — {BRAND}",
-  "Acres, hectares and pitch sizes set against places and distances you can picture.", AREA_BODY),
- ("/fit/", "fit.html", f"Will It Fit? Size and Clearance Checks — {BRAND}",
-  "Whether a thing fits a space — cup holder, carry-on, mail slot — with the clearance in millimeters.", FIT_BODY),
- ("/write-for-us/", "write-for-us.html", f"Write for Us — {BRAND}",
-  "Guest contribution guidelines for a measurement reference. What we publish, what we decline, and how links are handled.", WFU_BODY),
- ("/advertise/", "advertise.html", f"Advertise — {BRAND}",
-  "Display placements and tool sponsorship on a measurement reference with a high-intent US audience.", ADVERTISE_BODY),
  ("/about/", "about.html", f"About {BRAND}",
   "Why this measurement reference exists, what it publishes, and how it makes money.", ABOUT_BODY),
  ("/contact/", "contact.html", f"Contact — {BRAND}",
-  "Reach us about corrections, contributions, advertising or anything else.", CONTACT_BODY),
+  "Reach us about corrections, contributions or anything else.", CONTACT_BODY),
  ("/editorial-policy/", "editorial-policy.html", f"Editorial Policy — {BRAND}",
   "Accuracy, independence, disclosure, use of AI and corrections — the standards every page is held to.", EDITORIAL_BODY),
  ("/corrections/", "corrections.html", f"Corrections — {BRAND}",
@@ -996,6 +891,7 @@ PAGES = [
   "The terms you accept by using this site, including accuracy and liability.", TERMS_BODY),
  ("/disclaimer/", "disclaimer.html", f"Disclaimer — {BRAND}",
   "What this site is and is not: general reference, not professional advice.", DISCLAIMER_BODY),
+
 ]
 
 FLAT = {p: f for p, f, _, _, _ in PAGES}
@@ -1038,8 +934,8 @@ PREVIEW_EXTRA = '''
 })();
 </script>'''
 
-BANNER = ('<div class="pv-banner">Clickable design preview — navigation, tools and all 23 built pages work. '
-          'Links to individual measurement pages are planned URLs from the roadmap.</div>')
+BANNER = ('<div class="pv-banner">Clickable preview of the launch site — all 14 pages, the navigation '
+          'and all three tools work. Every link on every page goes somewhere.</div>')
 
 
 def main():

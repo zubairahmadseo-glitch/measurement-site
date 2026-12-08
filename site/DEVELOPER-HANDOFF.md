@@ -34,36 +34,35 @@ Then open `http://localhost:8080`. Everything works offline except the webfont.
 
 ---
 
-## 2. The URL structure is not negotiable
+## 2. URLs are flat — and must not change
 
-These URLs are the whole content plan. 57 more pages get added underneath them later, so the
-structure has to survive the WordPress build.
+Articles sit at the root. Sections keep a folder. This was decided deliberately and changing it
+after launch means 301s on every page, so please keep it.
 
-| URL | Page |
-|---|---|
-| `/` | Homepage |
-| `/tools/` | Tools hub |
-| `/tools/actual-size-ruler/` | Ruler tool |
-| `/tools/countdown/` | Countdown tool |
-| `/tools/how-we-measure/` | Methodology |
-| `/convert/` | Converters hub |
-| `/length/` `/weight/` `/specs/` `/time/` `/home-sizes/` `/area/` `/fit/` | Section hubs |
-| `/write-for-us/` `/advertise/` | Revenue pages |
-| `/about/` `/contact/` `/editorial-policy/` `/corrections/` | Trust pages |
-| `/privacy-policy/` `/cookie-policy/` `/terms/` `/disclaimer/` | Legal |
+| URL | Page | Type |
+|---|---|---|
+| `/` | Homepage | Page |
+| `/tools/` | Tools hub | Page |
+| `/actual-size-ruler/` | Ruler tool | Page (JS) |
+| `/countdown-timer/` | Countdown tool | Page (JS) |
+| `/convert/` | Converter | Page (JS) |
+| `/how-we-measure/` | Methodology | Page |
+| `/about/` `/contact/` `/editorial-policy/` `/corrections/` | Trust | Pages |
+| `/privacy-policy/` `/cookie-policy/` `/terms/` `/disclaimer/` | Legal | Pages |
 
-Articles will later sit **under** their hub: `/length/6-inches/`, `/specs/coke-can/`,
-`/time/until/2-pm/`.
+**Articles come later and go at the root**, not nested: `/6-inches/`, `/2mm/`,
+`/coke-can-dimensions/`, `/how-long-until-2-pm/`.
 
-### WordPress note
+**Section hubs come later too** and keep their folder: `/length/`, `/weight/`, `/specs/`,
+`/time/`, `/home-sizes/`, `/area/`, `/fit/`.
 
-Make the hubs **Pages**, and set article permalinks so posts land under their section —
-`/%category%/%postname%/` with the category base removed, or use custom post types
-(`length`, `specs`, `time`, …), which avoids the Page-vs-category slug clash entirely.
+### WordPress
 
-**Do not** ship `/category/length/` or `/blog/length/`. One level only.
+Articles are posts; the permalink structure is `/%postname%/` — nothing else. Hubs are Pages.
+Do **not** ship `/category/length/` or `/blog/6-inches/`.
 
----
+Categories still get created (length, weight, specs, time, home-sizes, area, fit, convert)
+because they drive the hub listings and the breadcrumbs — they just never appear in a URL.
 
 ## 3. The design system
 
@@ -134,16 +133,24 @@ fails, nothing is lost but the interactivity.
 
 | # | Task | Notes |
 |---|---|---|
-| 1 | **Ad units** | `.ad-slot` divs are empty boxes that already reserve their height, so inserting AdSense cannot shift the layout. Drop the unit inside; do not change the min-height |
+| 1 | **Ad units** | `.ad-slot` divs already reserve their height so AdSense cannot shift the layout. Drop the unit inside; do not change the min-height |
 | 2 | **Contact email** | The contact page says the address is still to be added. AdSense approval needs a real one |
-| 3 | **Forms** | Four forms (pitch, advertise, contact, correction) are marked `data-demo` and do nothing on submit. Wire them to a handler or a mailbox |
-| 4 | **`/search/`** | Referenced in the homepage JSON-LD `SearchAction` and disallowed in `robots.txt`. Either build it or remove that `potentialAction` block |
-| 5 | **Author** | The about page and the author attribution slot are intentionally empty. They will carry a real name — do not fill them with placeholder credentials |
-| 6 | **Cookie banner** | The cookie policy describes consent categories. The banner itself is not built |
-| 7 | **Favicon / OG image** | Not created yet |
-| 8 | **Analytics** | Nothing installed |
+| 3 | **Forms** | Contact and correction forms are marked `data-demo` and do nothing on submit. Wire them to a handler or a mailbox |
+| 4 | **Author** | The about page and the author slot are intentionally empty. They will carry a real name — do not fill them with placeholder credentials |
+| 5 | **Cookie banner** | The cookie policy describes the consent categories. The banner itself is not built |
+| 6 | **Favicon / OG image** | Not created yet |
+| 7 | **Analytics + Search Console** | Nothing installed. Search Console on day one |
+| 8 | **Legal review** | The four legal pages are plain-English drafts, not advice |
 
----
+### Deliberately not in this build
+
+`/write-for-us/` and `/advertise/` exist in the generator but are **not** published. Guest
+contributions and ad sales start once the site has traffic and authority, around month six.
+Inviting them on day one signals a link farm and there is nothing to sell yet.
+
+The seven section hubs and the 48 articles are also not in this build. They ship cluster by
+cluster — Time first, then Weight, then Convert, then Specs, then Length. Each hub goes live
+only when it has real articles under it, and only then does it enter the navigation.
 
 ## 6. Hard requirements
 
