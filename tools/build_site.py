@@ -122,7 +122,7 @@ FOOTER = f'''<footer class="site-footer">
     </div>
     <div class="foot-bar">
       <span>© <span class="num">{YEAR}</span> {BRAND}</span>
-      <span>Measurement reference · United States</span>
+      <span>Every figure sourced and dated</span>
     </div>
   </div>
 </footer>'''
@@ -210,7 +210,10 @@ CONVERTER = f'''<form class="tool-card" id="converter" novalidate>
   </div>
 </form>'''
 
-AD = '<div class="wrap"><div class="ad-slot" role="complementary" aria-label="Advertisement">Ad slot — responsive</div></div>'
+# No AdSense account yet, so the placeholder boxes are not rendered. The .ad-slot
+# class stays in the CSS: drop the unit inside one of these once AdSense is approved,
+# and the reserved height will stop the ad shifting the layout.
+AD = '<!-- ad slot: <div class="wrap"><div class="ad-slot" role="complementary" aria-label="Advertisement"></div></div> -->'
 
 
 def card(href, title, desc, meta="", icon="ruler", accent=False, go="Open"):
@@ -236,7 +239,7 @@ def notready(what):
 # --------------------------------------------------------------------------
 HOME_BODY = f'''<div class="hero"><div class="wrap hero-in">
   <div class="hero-copy">
-    <span class="eyebrow">Measurement reference · United States</span>
+    <span class="eyebrow">Measurement reference · Every figure sourced</span>
     <h1>Measurements you can actually check</h1>
     <p class="lede">Converters that work, a ruler that shows true size on your own screen, and
       every figure published with its source and the date it was last checked. The number first,
@@ -276,9 +279,9 @@ HOME_BODY = f'''<div class="hero"><div class="wrap hero-in">
         <p>A published dimension is only as good as its source. Every figure here names where it
           came from and when it was last checked, so you can go and verify it instead of taking
           our word for it.</p></div>
-      <p style="margin-bottom:.8rem"><span class="verified">{svg("check", 11, 2.6)} SOURCE: MANUFACTURER SPEC · VERIFIED {TODAY}</span></p>
-      <p style="font-size:.93rem;color:var(--ink-2)">Each specification page carries a mark like that,
-        naming the source and the date the figure was last checked.</p>
+      <p style="font-size:.93rem;color:var(--ink-2);margin-bottom:.7rem">Each specification page
+        carries a mark like this one, naming the source and the date the figure was last checked:</p>
+      <p><span class="verified">{svg("check", 11, 2.6)} SOURCE: MANUFACTURER SPEC · VERIFIED {TODAY}</span></p>
       <p style="margin-top:1rem"><a class="btn btn-ghost" href="/how-we-measure/">Read the full method</a></p>
     </div>
     <div>
@@ -385,10 +388,10 @@ COUNTDOWN_BODY = f'''{pagehead("Countdown timer", "A live countdown to any clock
 
 HOWWE_BODY = f'''{pagehead("How we measure", "The source hierarchy, tolerance policy and correction process behind every figure on this site.", [("Tools", "/tools/")])}
 <section class="wrap"><div class="prose">
-  <p>Every dimension published here carries a source and the date it was last checked. That is
-    unusual in this niche, and it is the main reason this site exists. Search for the height of a
-    standard 8.4 oz energy drink can and you will find published answers ranging from 4.3 to 5.3
-    inches, none of which cites anything.</p>
+  <p>Every dimension published here carries a source and the date it was last checked, so you can
+    go and confirm it yourself. That matters more than it sounds. Search for the height of a
+    standard 8.4 oz energy drink can and the published answers run from 4.3 to 5.3 inches — a full
+    inch apart — with nothing to tell you which to believe. This page sets out how we decide.</p>
 
   <h2>The order we trust sources in</h2>
   <ol class="steps">
@@ -399,11 +402,11 @@ HOWWE_BODY = f'''{pagehead("How we measure", "The source hierarchy, tolerance po
   </ol>
 
   <h2>Tolerance and rounding</h2>
-  <p>Figures are given in US customary units first with the metric equivalent alongside, because
-    this site is written for a US audience. Millimeters are reported to one decimal place, inches
-    to three, and fractional inches to the nearest 64th, which is the finest marking on a standard
-    US rule. Where a manufacturer publishes a tolerance, the tolerance is shown with the figure
-    rather than averaged away.</p>
+  <p>Inches come first with the metric equivalent alongside, every time, so the figure is usable
+    whichever unit you think in. Millimeters are reported to one decimal place, inches to three, and
+    fractional inches to the nearest 64th, which is the finest marking on a standard rule. Where a
+    manufacturer publishes a tolerance, the tolerance is shown with the figure rather than averaged
+    away — a can specified at 66.0 mm ±0.3 is not the same claim as a can measured at 66.0 mm.</p>
 
   <h2>When sources disagree</h2>
   <div class="callout"><p>If two credible sources give different figures, the page shows both,
