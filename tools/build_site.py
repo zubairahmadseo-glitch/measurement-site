@@ -238,9 +238,9 @@ HOME_BODY = f'''<div class="hero"><div class="wrap hero-in">
   <div class="hero-copy">
     <span class="eyebrow">Measurement reference · United States</span>
     <h1>Measurements you can actually check</h1>
-    <p class="lede">Converters that work, a ruler that shows true size on your screen, and every
-      figure sourced. Built because most measurement pages are a thousand words of guessing
-      wrapped around one number.</p>
+    <p class="lede">Converters that work, a ruler that shows true size on your own screen, and
+      every figure published with its source and the date it was last checked. The number first,
+      the explanation underneath it.</p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="/actual-size-ruler/">{svg("ruler", 15, 2)} Try the actual-size ruler</a>
       <a class="btn btn-onbrand" href="/tools/">Browse all tools</a>
@@ -256,13 +256,13 @@ HOME_BODY = f'''<div class="hero"><div class="wrap hero-in">
 
 <div class="band-surface"><section class="wrap">
   <div class="sec-head"><span class="eyebrow">What makes this different</span>
-    <h2>Three tools no other measurement site has</h2>
-    <p>Six competing sites were checked page by page. Not one of them has a working calculator —
-      they describe a measurement in three thousand words instead. These show it to you.</p></div>
+    <h2>See the measurement, don&rsquo;t read about it</h2>
+    <p>Most measurement questions have a one-line answer. These three give it to you straight
+      away, and let you check it against something physical rather than take it on trust.</p></div>
   <div class="grid g-3">
-    {card("/actual-size-ruler/", "Actual-size ruler", "Line a bank card up against your screen once, and every length renders at true 1:1 on your own display. Inches, centimeters and millimeters.", "Calibrates in 10 seconds", "ruler", True, "Open the ruler")}
-    {card("/countdown-timer/", "Countdown timer", "Ask how long until 2:30 PM and get a ticking clock, not an article. Handles your time zone and rolls over to tomorrow once the time has passed.", "Updates every second", "clock", True, "Open the countdown")}
-    {card("/convert/", "Quick converter", "Length, weight, volume and temperature, with the nearest fraction of an inch alongside the decimal — the marking you can actually find on a rule.", "Four categories", "swap", True, "Start converting")}
+    {card("/actual-size-ruler/", "Actual-size ruler", "Lay any bank card flat on the screen and drag until the block matches it. Every card is 85.60 mm wide, so that one step tells us your screen&rsquo;s true scale. Inches, centimeters and millimeters, up to 24 in.", "Accurate to about half a millimeter", "ruler", True, "Open the ruler")}
+    {card("/countdown-timer/", "Countdown timer", "Type a time, get hours, minutes and seconds counting down to it. Uses your own time zone, and counts to tomorrow automatically if the time has already gone today.", "Updates every second", "clock", True, "Open the countdown")}
+    {card("/convert/", "Quick converter", "Length, weight, volume and temperature. Gives you 3&nbsp;15/16 in as well as 3.937 in, because the fraction is the marking you can find on a rule. US and UK fluid ounces kept separate.", "Four categories", "swap", True, "Start converting")}
   </div>
 </section></div>
 
@@ -273,9 +273,9 @@ HOME_BODY = f'''<div class="hero"><div class="wrap hero-in">
     <div>
       <div class="sec-head"><span class="eyebrow">How this works</span>
         <h2>Where every number comes from</h2>
-        <p>Search for the height of a Red Bull can today and you will find three different answers
-          on three different sites, none of which says where it got the figure. That is the problem
-          this site exists to fix.</p></div>
+        <p>A published dimension is only as good as its source. Every figure here names where it
+          came from and when it was last checked, so you can go and verify it instead of taking
+          our word for it.</p></div>
       <p style="margin-bottom:.8rem"><span class="verified">{svg("check", 11, 2.6)} SOURCE: MANUFACTURER SPEC · VERIFIED {TODAY}</span></p>
       <p style="font-size:.93rem;color:var(--ink-2)">Each specification page carries a mark like that,
         naming the source and the date the figure was last checked.</p>
@@ -298,7 +298,7 @@ HOME_BODY = f'''<div class="hero"><div class="wrap hero-in">
 {AD}
 '''
 
-TOOLS_BODY = f'''{pagehead("Tools", "Working calculators and printable sheets. Everything here does something — none of it is an article pretending to be a tool.", [])}
+TOOLS_BODY = f'''{pagehead("Tools", "Three working tools. Each one answers a measurement question on the spot rather than describing the answer.", [])}
 <section class="wrap">
   <div class="grid g-2">
     {card("/convert/", "Quick converter", "Length, weight, volume and temperature in one place, with the nearest fraction of an inch for trade work.", "Live", "swap", True, "Convert")}
@@ -375,9 +375,10 @@ COUNTDOWN_BODY = f'''{pagehead("Countdown timer", "A live countdown to any clock
     <div class="tool-foot"><a href="/tools/">All tools</a><a href="/convert/">Quick converter</a></div>
   </div>
   <div class="callout" style="margin-top:2rem;max-width:640px">
-    <h3>Why this is a tool and not an article</h3>
-    <p>The leading page for this question on a competing site runs to 3,830 words and contains no
-      countdown at all — it cannot answer its own headline. A question about the time needs the time.</p>
+    <h3>How the rollover and time zones work</h3>
+    <p>The countdown reads the clock on your own device, so it is already in your time zone — there
+      is nothing to set. If the time you entered has already passed today, it counts to that time
+      tomorrow rather than showing a negative number, which is almost always what you meant.</p>
   </div>
 </section>
 {AD}'''
@@ -533,9 +534,9 @@ CONVERT_BODY = f'''{pagehead("Converters", "Working converters with full referen
         0.45359237 kg. These are definitions rather than measurements, so the conversions here are
         exact and then rounded for display, never approximated twice.</p>
       <div class="callout"><h3>US and UK fluid ounces are not the same</h3>
-        <p>A US fluid ounce is 29.574 ml; a UK fluid ounce is 28.413 ml. The volume converter lists
-          both, because recipes cross the Atlantic constantly and a competing page in this niche
-          gets this wrong.</p></div>
+        <p>A US fluid ounce is 29.574 ml; a UK fluid ounce is 28.413 ml — a 4% difference, which is
+          enough to matter in a recipe. The volume converter lists both separately, and never
+          converts one into the other by accident.</p></div>
     </div>
   </div>
 </section>
@@ -673,14 +674,13 @@ ADVERTISE_BODY = f'''{pagehead("Advertise", "Display placements and sponsored se
 ABOUT_BODY = f'''{pagehead("About", "What this site is for, and the standard every page on it is held to.", [])}
 <section class="wrap"><div class="prose">
   <h2>Why this exists</h2>
-  <p>Measurement questions are among the most-searched things on the internet and among the
-    worst-served. Six of the sites currently ranking for these queries were checked page by page
-    before this one was built. Across them, roughly three quarters of their pages were not about
-    measurement at all — they were paid guest posts on unrelated subjects. Not one of the six had a
-    working calculator. Their published figures for the same product contradicted each other by more
-    than an inch, and none cited a source.</p>
-  <p>So the standard here is narrow and specific: show the answer first, show where it came from,
-    and build the tool instead of describing it.</p>
+  <p>Measurement questions look simple and are answered badly. Ask how tall a standard 8.4 oz
+    energy drink can is and the published answers range from 4.3 to 5.3 inches, with nothing to
+    tell you which one to believe. Ask how long until 2:30 PM and you get an essay instead of a
+    clock.</p>
+  <p>The standard here is narrow and specific: show the answer first, show where it came from and
+    when it was last checked, and build the tool rather than describe it. If you cannot verify a
+    number on this page, we have not finished the page.</p>
 
   <h2>What we publish</h2>
   <ul>
@@ -690,9 +690,10 @@ ABOUT_BODY = f'''{pagehead("About", "What this site is for, and the standard eve
   </ul>
 
   <h2>How this site makes money</h2>
-  <p>Display advertising, and a small number of clearly labelled sponsored placements and guest
-    contributions. Contributor and sponsor links are marked <span class="num">sponsored nofollow</span>
-    without exception. Advertising never decides what gets covered or what a measurement page says.
+  <p>Display advertising, once there is enough here to carry it. Later, a small number of clearly
+    labelled sponsored placements and guest contributions — and when that starts, every contributor
+    and sponsor link will be marked <span class="num">sponsored nofollow</span> without exception.
+    Nothing an advertiser pays for will change what a measurement page says.
     The <a href="/editorial-policy/">editorial policy</a> sets out where that line sits.</p>
 
   <h2>Who writes it</h2>
@@ -717,10 +718,10 @@ CONTACT_BODY = f'''{pagehead("Contact", "Corrections, contributions, advertising
         <li><strong>A number looks wrong</strong> — use the <a href="/corrections/">corrections page</a>. It goes straight to whoever can check it against the source.</li>
         <li><strong>Anything else</strong> — the form here.</li>
       </ul>
-      <div class="callout">
-        <h3>Email address goes here</h3>
-        <p>Add the real contact address before launch. An email address is required for AdSense
-          approval and for most advertisers, so it cannot stay a placeholder.</p>
+      <div class="callout warn">
+        <h3>Build note — replace before launch</h3>
+        <p>The real contact address goes here. AdSense approval requires a working email address,
+          so this cannot ship as it is. Delete this box once the address is in.</p>
       </div>
     </div>
     <div class="tool-card">
